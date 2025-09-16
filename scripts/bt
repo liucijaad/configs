@@ -1,0 +1,13 @@
+#!/bin/sh
+
+HEADPHONE_MAC="68:59:32:A0:29:46"
+
+if [ $1 == '-c' ]; then
+    if ! systemctl --quiet is-active bluetooth.service; then
+        echo "Starting Bluetooth Service..."
+        systemctl start bluetooth.service
+    fi
+        echo -e "power on\nconnect $HEADPHONE_MAC\nexit" | bluetoothctl
+elif [ $1 == '-s' ]; then
+	echo -e "disconnect $HEADPHONE_MAC\npower off\nexit" | bluetoothctl
+fi
